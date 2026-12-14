@@ -1,47 +1,16 @@
+[**◈ C1CAD4**](https://github.com/c1cad4)　/　`FIELD`　/　`RUST`
+
 # cybbee
 
-> Наблюдения фермы и пасеки с источником и временем.
+**Record what was observed, where and when.**
 
-[![CI](https://github.com/c1cad4/cybbee/actions/workflows/ci.yml/badge.svg)](https://github.com/c1cad4/cybbee/actions/workflows/ci.yml)
+The Rust demo creates a `BioObservation` for `hive-003` with a sample temperature, timestamp and source. For the web interface see [app](app/) and the [server guide](server/README.md).
 
-[Карта экосистемы](https://github.com/c1cad4/cybOS) · [Архитектура](docs/ECOSYSTEM.md) · [Интеграция в cybOS](https://github.com/c1cad4/CybOS-demo)
-
-## Назначение
-
-Наблюдения фермы и пасеки с источником и временем. Этот репозиторий содержит библиотеку наблюдений и отдельное приложение CybBee в `app/`.
-
-## Начать работу
-
-Репозитории размещаются рядом в одной рабочей папке. Для полного окружения используйте `cybOS/tools/bootstrap.py` и `cybLaunch/launcher.py`; точные ревизии публикуются в lock-файлах интегратора.
-
-```bash
-cd cybbee
-cargo test --locked -j 4
+```sh
+cargo test --locked
 cargo run --locked --example demo
 ```
 
-## Структура
+---
 
-- `src/` — публичная библиотека и её тесты.
-- `Cargo.lock` — воспроизводимые зависимости.
-- `examples/` — небольшой проверяемый пример; данные с меткой demo являются фикстурами.
-- `docs/ECOSYSTEM.md` — границы компонента и связи.
-
-## Текущий уровень
-
-Это проверяемые контракты и локальная логика. Подключение реального оборудования, VPN или сети выполняется отдельными адаптерами; библиотечная проверка не подтверждает работу отсутствующего устройства.
-
-## Приложение CybBee
-
-Первая рабочая PWA: ульи, осмотры, календарь, памятки, карты и экспорт журнала. [Статус и этапы развития](docs/APP_ROADMAP.md).
-
-```bash
-python3 -m http.server 8772 --bind 127.0.0.1 --directory app
-```
-
-Откройте http://localhost:8772. Установка на телефон требует HTTPS. Нативные установщики и ИИ ещё не подключены.
-
-## Онлайн-приложение
-
-[CybBee — открыть](https://cybbee.quickibex5.chatgpt.site) · [Что подключено и ограничения](docs/HOSTING.md).
-Общая база сообщества и облачная копия журнала работают через Sites; для записи нужен вход через ChatGPT.
+[Demo](examples/demo.rs) · [Source](src/) · [Integration](docs/ECOSYSTEM.md) · [License](LICENSE)
